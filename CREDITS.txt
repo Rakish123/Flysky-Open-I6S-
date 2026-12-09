@@ -1,0 +1,15 @@
+[OpenI6S - FlySky FS-i6S port]
+Rakish RC - hardware testing, release
+Port developed with Claude (Anthropic)
+
+[OpenI6X firmware - the base of this port]
+Janek ajjjjjjjj
+Mariano marianomd
+https://github.com/OpenI6X/opentx
+
+[Based on]
+OpenTX - https://github.com/opentx/opentx
+
+The full list of OpenTX developers, translators and contributors is in
+CREDITS.txt of the OpenI6X repository:
+https://github.com/OpenI6X/opentx/blob/main/CREDITS.txt
