@@ -30,8 +30,14 @@
 #endif
 #define MODELNAME_X   (2*FW-2)
 #define MODELNAME_Y   (0)
-#define PHASE_X       (6*FW-2)
-#define PHASE_Y       (2*FH)
+#if defined(PCBI6S)
+  // i6s: to the right of the session clock (same row), clear of voltage / model name
+  #define PHASE_X     66
+  #define PHASE_Y     20
+#else
+  #define PHASE_X     (6*FW-2)
+  #define PHASE_Y     (2*FH)
+#endif
 #define PHASE_FLAGS   0
 #define VBATT_X       (6*FW-1)
 #define VBATT_Y       (2*FH)
@@ -274,7 +280,7 @@ void onMainViewMenu(const char *result)
   else if (result == STR_STATISTICS) {
     chainMenu(menuStatisticsView);
   }
-#if defined(PWR_BUTTON_SWITCH) && !defined(PWR_BUTTON_EMULATED)
+#if (defined(PWR_BUTTON_SWITCH) && !defined(PWR_BUTTON_EMULATED)) || defined(PCBI6S)
   else if (result == STR_SAVEALLDATA) {
     watchdogSuspend(200); // 2s
     saveAllData();
@@ -335,7 +341,7 @@ void menuMainView(event_t event)
       if (view_base == VIEW_CHAN_MONITOR) break;
 #endif
 
-#if defined(PWR_BUTTON_SWITCH) && !defined(PWR_BUTTON_EMULATED)
+#if (defined(PWR_BUTTON_SWITCH) && !defined(PWR_BUTTON_EMULATED)) || defined(PCBI6S)
       POPUP_MENU_START(onMainViewMenu, 3, STR_SAVEALLDATA, STR_RESET_SUBMENU, STR_STATISTICS);
 #else
       POPUP_MENU_START(onMainViewMenu, 2, STR_RESET_SUBMENU, STR_STATISTICS);
@@ -500,18 +506,27 @@ void menuMainView(event_t event)
   }
 
   if (view_base != VIEW_CHAN_MONITOR) {
-    // Flight Mode Name
     uint8_t mode = mixerCurrentFlightMode;
-    lcdDrawSizedText(PHASE_X, PHASE_Y, g_model.flightModeData[mode].name, sizeof(g_model.flightModeData[mode].name), ZCHAR | PHASE_FLAGS);
 
     // Model Name
     putsModelName(MODELNAME_X, MODELNAME_Y, g_model.header.name, g_eeGeneral.currModel, BIGSIZE);
+
+    // Flight Mode Name (drawn after the model name, whose text box would otherwise clip it)
+    lcdDrawSizedText(PHASE_X, PHASE_Y, g_model.flightModeData[mode].name, sizeof(g_model.flightModeData[mode].name), ZCHAR | PHASE_FLAGS);
 
     // Main Voltage (or alarm if any)
     displayVoltageOrAlarm();
 
     // Timer 1
+#if defined(PCBI6S)
+    // i6s: small timer 1, top-right, value only (the mode label of drawTimerWithMode would overlap the model name)
+    if (g_model.timers[0].mode) {
+      int32_t t1 = timersStates[0].val;
+      drawTimer(123, 4, t1, RIGHT | (t1 < 0 ? (BLINK | INVERS) : 0));
+    }
+#else
     drawTimerWithMode(125, 2 * FH, 0, RIGHT | DBLSIZE);
+#endif
 
     // Trims sliders
     displayTrims(mode);
