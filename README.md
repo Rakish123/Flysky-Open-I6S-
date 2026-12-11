@@ -1,5 +1,3 @@
-# Flysky-Open-I6S-
-Open I6S Firmware for FSI6S Radio 
 # OpenI6S 2.3.0.3
 
 OpenI6S is an OpenTX-based firmware for the FlySky FS-i6S (touch screen, APM32F072VBT6). It adds ELRS/CRSF on the SWD clock pad with no resistor removal, glowing power-button LEDs, USB joystick and USB backup.
@@ -13,14 +11,19 @@ Not affiliated with FlySky. Flash at your own risk.
 - Power-button LEDs glow (PD10/PD11); Hardware menu option "Thr centr" for a spring-centred left stick (off by default)
 - USB joystick and USB mass-storage backup
 - Update from the touch menu (Bootloader item) over DFU
-- Not included: flight modes, Lua, GVARS (flash is 98% full)
+- Flight modes (5 modes, per-mode trims, switch selectable); the active mode name shows on the main screen next to the clock
+- "Save settings" in the main-screen pop-up (tap the centre of the main screen): writes your settings immediately
+- INAV Lite telemetry screen (Tools menu, or as a telemetry screen type) for INAV flight controllers over CRSF/ELRS telemetry
+- Timer 1 is shown small at the top-right of the main screen
+- Not included: Lua, GVARS, AFHDS 1 (the internal module speaks AFHDS 2A only)
 
 ## Files and checksums
 
 | File | Purpose | SHA-256 (start…end) |
 | --- | --- | --- |
-| OpenI6S_2.3.0.3.bin | Current release | 0d03d9b0…058f709a |
-| i6s_port_2.3.0.3.patch | Source changes (GPLv2) | 4eee4dec…5f827fc7 |
+| OpenI6S_2.3.0.3.bin | Current release (built with GNU arm-none-eabi-gcc, 125,220 bytes) | 03d008f6…671aadd9 |
+| OpenI6S_2.3.0.3_previous_clang.bin | Earlier build of 2.3.0.3 (no flight modes, Save settings or INAV) | 0d03d9b0…058f709a |
+| i6s_port_2.3.0.3.patch | Source changes against OpenI6X commit 80bed13 (GPLv2) | db9c6b9d…9cbcd88 |
 
 ## Before you start
 
@@ -52,6 +55,8 @@ The FS-i6S has no menu keys, so the touch screen replaces them. Gestures work an
 | Tap the centre | Enter / select / edit a value |
 | Hold the centre (about 0.25 s) | Long Enter: model menu from the main screen |
 | Hold the right strip | Radio settings from the main screen |
+| Tap the right strip, with the cursor on the top (page-title) row of a menu | Next page |
+| Hold the right strip, with the cursor on the top row of a menu | Previous page |
 | Hold the top or bottom strip on the main screen | Statistics / telemetry screens |
 | Hold a strip in a menu | Key repeat (for fast value changes) |
 
@@ -62,6 +67,14 @@ Screen layout for taps: top and bottom quarters are the Up and Down strips; the 
 **Editing names:** an on-screen keyboard appears. The top strip of the keyboard switches between ABC, abc and 123, moves the cursor with < and >, and OK finishes. Tap the letters directly.
 
 **Touch trims:** on the main screen the trim bars along the screen edges can be tapped (left and right edges for the vertical trims, bottom corners for the horizontal trims), and held for repeat. Turn this on under Radio Setup > "Touch trims". "Trim lock" in the same menu prevents accidental trim touches.
+
+## Main screen
+
+Tap the centre of the main screen for the pop-up: Save settings, Reset and Statistics. Settings are also saved when you power off with the soft button; the "zzz" screen can last up to about 5 seconds while that happens, so wait for the radio to switch off completely.
+
+## Flight modes
+
+Open the Model menu and go to the Flight modes page. FM0 is the default mode. Give FM1 to FM4 a name and a switch position; the lowest-numbered active mode wins. Each mode can have its own trims, and mix lines can be limited to a flight mode.
 
 ## Later updates
 
@@ -87,4 +100,6 @@ Hardware menu, "Thr centr". Off by default (stick lowered). When on: the dead zo
 
 ## Credits and licence
 
-Based on OpenTX and OpenI6X, released under GPLv2. The source changes are in `i6s_port_2.3.0.3.patch` and in this repository.
+Based on OpenTX and OpenI6X, released under GPLv2. The source changes are in `i6s_port_2.3.0.3.patch` and in this repository. The release .bin is built with the GNU Arm compiler by GitHub Actions (`build-i6s.yml`, job `flight-modes`).
+
+The repository holds only the changed files; apply them over OpenI6X commit 80bed13 ("Github releases publish fix").
