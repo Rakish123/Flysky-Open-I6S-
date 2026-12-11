@@ -40,7 +40,23 @@ Not affiliated with FlySky. Flash at your own risk.
 3. Read the log lines above "Flash complete"; the tool prints it even when an erase was refused.
 4. Remove the jumper and restart.
 
-**Read-protected radio (new units):** DFU refuses erase and write. Use an ST-Link with STM32CubeProgrammer: Option Bytes tab, set RDP to AA (level 0), then Program & Verify at 0x08000000 without "Erase chip". Use STM32CubeProgrammer, not the older ST-LINK Utility: on this APM32 chip the Utility's mass erase fails, while CubeProgrammer flashes it fine.
+**Read-protected radio (new units), or any radio with an ST-Link:** DFU refuses erase and write on a read-protected unit, so use an ST-Link debugger. See the next section.
+
+## First flash with an ST-Link USB debugger
+
+You need an ST-Link V2 (the small USB dongle) and the free STM32CubeProgrammer from ST. Use STM32CubeProgrammer, not the older ST-LINK Utility: on this APM32 chip the Utility's mass erase fails, while CubeProgrammer works.
+
+1. Open the radio and find the SWD pads on the board: SWDIO, SWCLK and GND. Solder thin wires, or hold pogo pins on the pads.
+2. Connect the ST-Link: SWDIO to SWDIO, SWCLK to SWCLK, GND to GND. Power the radio from its own battery and do not connect the ST-Link 3.3 V pin while the radio is powered by its battery.
+3. Plug the ST-Link into the PC and open STM32CubeProgrammer. At the top right choose **ST-LINK** as the interface, set the mode to **Normal** (or **Under reset** if it will not connect), the port to **SWD**, and click **Connect**.
+4. A new radio is read-protected. Open the **OB** (Option Bytes) tab on the left, open **Read Out Protection**, set **RDP** to **AA** (level 0) and click **Apply**. This erases the stock firmware, so make sure you have kept a backup if you want one. The chip resets and may disconnect; click **Connect** again.
+5. Open the **Erasing & Programming** tab (the icon with the pencil on a chip). Click **Browse** and choose `OpenI6S_2.3.0.3.bin`. Set **Start address** to `0x08000000`. Tick **Verify programming**. Do not tick "Full chip erase".
+6. Click **Start Programming**. Wait for "File download complete" and "Download verified successfully".
+7. Click **Disconnect**, remove the ST-Link wires and power the radio on. After this you can update from the touch menu with the Bootloader item, without any wires.
+
+If the programmer cannot connect, try **Under reset** mode, check the GND wire, and try slower SWD speed. Once OpenI6S is running with ELRS on the SWD pad, the ST-Link can only attach under reset.
+
+**Video:** [How to flash the firmware](https://youtu.be/OUQNyz4cETk?si=gAa4KE3xKzqvXFJe)
 
 ## Touch navigation
 
