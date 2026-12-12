@@ -21,9 +21,9 @@ Not affiliated with FlySky. Flash at your own risk.
 
 | File | Purpose | SHA-256 (start…end) |
 | --- | --- | --- |
-| OpenI6S_2.3.0.3.bin | Current release (built with GNU arm-none-eabi-gcc, 125,220 bytes) | 03d008f6…671aadd9 |
+| OpenI6S_2.3.0.3.bin | Current release (built with GNU arm-none-eabi-gcc, 125,596 bytes) | e69d6d75…61367a68 |
 | OpenI6S_2.3.0.3_previous_clang.bin | Earlier build of 2.3.0.3 (no flight modes, Save settings or INAV) | 0d03d9b0…058f709a |
-| i6s_port_2.3.0.3.patch | Source changes against OpenI6X commit 80bed13 (GPLv2) | db9c6b9d…9cbcd88 |
+| i6s_port_2.3.0.3.patch | Source changes against OpenI6X commit 80bed13 (GPLv2) | 6f5fb6fc…90fd0d34 |
 
 ## Before you start
 
@@ -56,7 +56,7 @@ You need an ST-Link V2 (the small USB dongle) and the free STM32CubeProgrammer f
 
 If the programmer cannot connect, try **Under reset** mode, check the GND wire, and try slower SWD speed. Once OpenI6S is running with ELRS on the SWD pad, the ST-Link can only attach under reset.
 
-**Video:** [How to flash the firmware](https://youtu.be/OUQNyz4cETk?si=gAa4KE3xKzqvXFJe)
+**Video:** [How to flash the firmware](PASTE_YOUR_VIDEO_LINK_HERE)
 
 ## Touch navigation
 
@@ -68,7 +68,8 @@ The FS-i6S has no menu keys, so the touch screen replaces them. Gestures work an
 | Tap the bottom strip, or swipe down | Down |
 | Tap the left strip, swipe left, or touch with two fingers | Back / exit |
 | Tap the right strip, or swipe right | Right (next page, or open an item) |
-| Tap the centre | Enter / select / edit a value |
+| Tap the centre (in menus) | Enter / select / edit a value |
+| Double-tap the centre of the main screen | Pop-up: Save settings, Reset, Statistics (a single tap does nothing there) |
 | Hold the centre (about 0.25 s) | Long Enter: model menu from the main screen |
 | Hold the right strip | Radio settings from the main screen |
 | Tap the right strip, with the cursor on the top (page-title) row of a menu | Next page |
@@ -82,11 +83,11 @@ Screen layout for taps: top and bottom quarters are the Up and Down strips; the 
 
 **Editing names:** an on-screen keyboard appears. The top strip of the keyboard switches between ABC, abc and 123, moves the cursor with < and >, and OK finishes. Tap the letters directly.
 
-**Touch trims:** on the main screen the trim bars along the screen edges can be tapped (left and right edges for the vertical trims, bottom corners for the horizontal trims), and held for repeat. Turn this on under Radio Setup > "Touch trims". "Trim lock" in the same menu prevents accidental trim touches.
+**Touch trims:** the trim bars are along the screen edges (left and right edges for the vertical trims, bottom corners for the horizontal trims). To avoid accidental changes, **hold a trim bar for about 2 seconds**: it beeps and its marker turns solid black. For 3 seconds after your last touch you can then tap the bar (or hold it to repeat) to change the trim; the touch area for the selected bar is larger. After 3 seconds without touching it deselects by itself, and any other touch cancels it. A quick tap on an unselected trim bar does nothing. Turn this on under Radio Setup > "Touch trims"; "Trim lock" in the same menu blocks all touch trim changes.
 
 ## Main screen
 
-Tap the centre of the main screen for the pop-up: Save settings, Reset and Statistics. Settings are also saved when you power off with the soft button; the "zzz" screen can last up to about 5 seconds while that happens, so wait for the radio to switch off completely.
+Double-tap the centre of the main screen for the pop-up: Save settings, Reset and Statistics. Settings are also saved when you power off with the soft button; the "zzz" screen can last up to about 5 seconds while that happens, so wait for the radio to switch off completely.
 
 ## Flight modes
 
