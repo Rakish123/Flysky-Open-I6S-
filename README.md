@@ -56,7 +56,7 @@ You need an ST-Link V2 (the small USB dongle) and the free STM32CubeProgrammer f
 
 If the programmer cannot connect, try **Under reset** mode, check the GND wire, and try slower SWD speed. Once OpenI6S is running with ELRS on the SWD pad, the ST-Link can only attach under reset.
 
-**Video:** [How to flash the firmware](PASTE_YOUR_VIDEO_LINK_HERE)
+**Video:** [How to flash the firmware](https://youtu.be/OUQNyz4cETk?si=j8E6CEqNfhs-byyh)
 
 ## Touch navigation
 
