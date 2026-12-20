@@ -23,8 +23,13 @@ jobs:
         include:
           - name: current
             flight_modes: "OFF"
+            heli: "NO"
           - name: flight-modes
             flight_modes: "ON"
+            heli: "NO"
+          - name: heli
+            flight_modes: "ON"
+            heli: "YES"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,7 +39,7 @@ jobs:
           mkdir -p /tmp/build && cd /tmp/build
           cmake \
             -DPCB=I6X -DI6S=YES \
-            -DHELI=NO -DDFPLAYER=NO -DPCBI6X_INAV=YES \
+            -DHELI=${{ matrix.heli }} -DDFPLAYER=NO -DPCBI6X_INAV=YES \
             -DMULTIMODULE=NO -DCROSSFIRE=YES \
             -DGVARS=NO -DLUA=NO -DLUA_COMPILER=NO \
             -DDISABLE_COMPANION=YES \
