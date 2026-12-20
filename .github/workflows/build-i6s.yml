@@ -31,8 +31,22 @@ jobs:
             flight_modes: "ON"
             heli: "YES"
     steps:
-      - name: Checkout
+      - name: Checkout this repo (changed files only)
         uses: actions/checkout@v4
+        with:
+          path: overlay
+
+      - name: Checkout upstream OpenI6X source
+        uses: actions/checkout@v4
+        with:
+          repository: OpenI6X/opentx
+          ref: 80bed13c7d8046fb58a779294bb117bce511b395
+          path: src
+
+      - name: Apply the OpenI6S files over upstream
+        run: |
+          tar -C overlay -cf - radio | tar -C src -xf -
+          ls src/CMakeLists.txt
 
       - name: Configure
         run: |
@@ -51,7 +65,7 @@ jobs:
             -DAUTOSOURCE=ON -DAUTOSWITCH=ON \
             -DSTICK_DEAD_ZONE=ON -DOVERRIDE_CHANNEL_FUNCTION=ON \
             -DTRANSLATIONS=EN -DDEFAULT_TEMPLATE_SETUP=21 \
-            "${GITHUB_WORKSPACE}"
+            "${GITHUB_WORKSPACE}/src"
 
       - name: Build
         run: |
