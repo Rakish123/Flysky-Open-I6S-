@@ -22,6 +22,7 @@ Not affiliated with FlySky. Flash at your own risk.
 | File | Purpose | SHA-256 (start…end) |
 | --- | --- | --- |
 | OpenI6S_2.3.0.3.bin | Current release (built with GNU arm-none-eabi-gcc, 125,596 bytes) | e69d6d75…61367a68 |
+| OpenI6S_2.3.0.3_heli.bin | Heli version: same as above plus the Heli menu (126,560 bytes) | c2db952e…edbdb204 |
 | OpenI6S_2.3.0.3_previous_clang.bin | Earlier build of 2.3.0.3 (no flight modes, Save settings or INAV) | 0d03d9b0…058f709a |
 | i6s_port_2.3.0.3.patch | Source changes against OpenI6X commit 80bed13 (GPLv2) | 6f5fb6fc…90fd0d34 |
 
@@ -56,7 +57,7 @@ You need an ST-Link V2 (the small USB dongle) and the free STM32CubeProgrammer f
 
 If the programmer cannot connect, try **Under reset** mode, check the GND wire, and try slower SWD speed. Once OpenI6S is running with ELRS on the SWD pad, the ST-Link can only attach under reset.
 
-**Video:** [How to flash the firmware](https://youtu.be/OUQNyz4cETk?si=j8E6CEqNfhs-byyh)
+**Video:** [How to flash the firmware](PASTE_YOUR_VIDEO_LINK_HERE)
 
 ## Touch navigation
 
@@ -92,6 +93,10 @@ Double-tap the centre of the main screen for the pop-up: Save settings, Reset an
 ## Flight modes
 
 Open the Model menu and go to the Flight modes page. FM0 is the default mode. Give FM1 to FM4 a name and a switch position; the lowest-numbered active mode wins. Each mode can have its own trims, and mix lines can be limited to a flight mode.
+
+## Heli version
+
+`OpenI6S_2.3.0.3_heli.bin` is a separate build for helicopter models. It is identical to the main release (flight modes, Save settings, INAV Lite) and adds the **Heli** page to Model setup: swash type, collective/cyclic/elevator mixing and swash ring. Flash it the same way as the main firmware. Models and settings carry over between the two builds. Test with servos only, before it goes into a real helicopter. Use flight modes for idle-up.
 
 ## Later updates
 
